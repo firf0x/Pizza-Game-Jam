@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://vnuikjyjyfee"]
+
+[ext_resource type="Script" uid="uid://baca1o5myo2pt" path="res://code/materials/Alloy.cs" id="1_7p8e8"]
+[ext_resource type="Texture2D" uid="uid://cftp8q2x60i1j" path="res://icon.svg" id="1_tp2og"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xvx6h"]
+radius = 65.0
+
+[node name="Item" type="RigidBody2D" unique_id=165949227]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_7p8e8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=296317611]
+texture = ExtResource("1_tp2og")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1751964397]
+shape = SubResource("CircleShape2D_xvx6h")
