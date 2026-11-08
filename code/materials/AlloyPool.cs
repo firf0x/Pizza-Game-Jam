@@ -1,7 +1,7 @@
 using Godot;
 using System.Collections.Generic;
 
-namespace game.materials
+namespace Game.Materials
 {
     public partial class AlloyPool : Node2D
     {

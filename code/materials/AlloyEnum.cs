@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-namespace game.materials
+namespace Game.Materials
 {
 	public enum AlloyEnum
 	{
