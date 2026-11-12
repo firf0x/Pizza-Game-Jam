@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b1g4ojb8wlryr"]
+
+[ext_resource type="Texture2D" uid="uid://b8brp6v7w7jl8" path="res://assets/sprites/hand.png" id="1_bne68"]
+[ext_resource type="Script" uid="uid://cw27upn1041px" path="res://code/Player/Hand.cs" id="1_wl2du"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sffg0"]
+radius = 50.0
+
+[node name="GrabArea" type="Area2D" unique_id=310354507]
+script = ExtResource("1_wl2du")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1285762182]
+shape = SubResource("CircleShape2D_sffg0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=881476259]
+position = Vector2(1.5258789e-05, -1.5258789e-05)
+scale = Vector2(0.25216138, 0.25216138)
+texture = ExtResource("1_bne68")

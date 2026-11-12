@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bs63a2rsnl7h6"]
+
+[ext_resource type="Script" uid="uid://cdgjgt7mg02eo" path="res://code/Materials/Alloy.cs" id="1_rnjun"]
+[ext_resource type="Texture2D" uid="uid://cl2gf148qn3iw" path="res://assets/sprites/newTexture/Minerals.tres" id="2_jhk7w"]
+[ext_resource type="Script" uid="uid://cbkkyr062magu" path="res://code/Lib/AlloyVisualFactory.cs" id="3_exq1s"]
+[ext_resource type="Texture2D" uid="uid://bwjgefk8f3mhi" path="res://assets/sprites/newTexture/Mouth.tres" id="4_jhk7w"]
+[ext_resource type="Texture2D" uid="uid://e3yjpg6mpnp4" path="res://assets/sprites/newTexture/eyes.tres" id="5_pky2j"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xvx6h"]
+radius = 47.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pky2j"]
+atlas = ExtResource("4_jhk7w")
+region = Rect2(0, 0, 32, 32)
+
+[node name="Item" type="RigidBody2D" unique_id=165949227 node_paths=PackedStringArray("LeftEye", "RightEye", "Mouth", "Body", "VisualFactory")]
+script = ExtResource("1_rnjun")
+LeftEye = NodePath("visual/Body/eye1")
+RightEye = NodePath("visual/Body/eye2")
+Mouth = NodePath("visual/Body/Mouth")
+Body = NodePath("visual/Body")
+VisualFactory = NodePath("visual")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1751964397]
+shape = SubResource("CircleShape2D_xvx6h")
+
+[node name="visual" type="Node2D" parent="." unique_id=1872876324]
+script = ExtResource("3_exq1s")
+
+[node name="Body" type="Sprite2D" parent="visual" unique_id=296317611]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("2_jhk7w")
+
+[node name="Mouth" type="Sprite2D" parent="visual/Body" unique_id=1311731949]
+texture_filter = 1
+position = Vector2(0, 8.5)
+texture = SubResource("AtlasTexture_pky2j")
+region_rect = Rect2(0, 0, 39, 22)
+
+[node name="eye1" type="Sprite2D" parent="visual/Body" unique_id=1795721436]
+texture_filter = 1
+position = Vector2(-10, -5)
+texture = ExtResource("5_pky2j")
+region_rect = Rect2(0, 0, 39, 22)
+
+[node name="eye2" type="Sprite2D" parent="visual/Body" unique_id=274168956]
+texture_filter = 1
+position = Vector2(7, -5)
+texture = ExtResource("5_pky2j")
+region_rect = Rect2(0, 0, 39, 22)

@@ -6,97 +6,100 @@ namespace Game.Materials
     public partial class AlloyPool : Node2D
     {
         [Export] public PackedScene AlloyScene { get; set; }
-        [Export] public int PrewarmCount { get; set; } = 32;
+        [Export] public int PrewarmCount { get; set; } = 6;
 
-        private readonly Stack<Alloy>  pool   = new();
-        private readonly HashSet<Alloy> active = new();
+        private readonly Stack<Alloy> _pool = new();
+        private readonly HashSet<Alloy> _active = new();
 
-        public int ActiveCount => active.Count;
-        public int PooledCount => pool.Count;
+        public int ActiveCount => _active.Count;
 
         public override void _Ready()
         {
-            if (AlloyScene == null)
-            {
-                GD.PushError($"{nameof(AlloyPool)}: AlloyScene is not assigned");
-				return;
-            }
-
-            for (int i = 0; i < PrewarmCount; i++) pool.Push(CreateInstance());
-        }
-
-        private Alloy CreateInstance()
-        {
-            var alloy = AlloyScene.Instantiate<Alloy>();
-
-            alloy.Freeze       = true;
-            alloy.FreezeMode   = RigidBody2D.FreezeModeEnum.Static;
-            alloy.CollisionLayer = 0;
-            alloy.CollisionMask  = 0;
-            alloy.Visible        = false;
-            alloy.ProcessMode    = ProcessModeEnum.Disabled;
-
-            AddChild(alloy);
-
-            alloy.TreeExiting += () => active.Remove(alloy);
-
-            return alloy;
+#if DEBUG
+            if (AlloyScene == null) GD.PushError($"{Name}: AlloyScene not assigned");
+#endif
+            for (int i = 0; i < PrewarmCount; i++) _pool.Push(CreateInstance());
         }
 
         public Alloy Spawn(Vector2 position, Vector2? velocity = null)
         {
+            AlloyEnum type = Alloy.PickRandomType();
+            return Spawn(type, position, velocity);
+        }
+
+        public Alloy Spawn(AlloyEnum type, Vector2 position, Vector2? velocity = null)
+        {
             if (AlloyScene == null) return null;
 
-            Alloy alloy = pool.Count > 0 ? pool.Pop() : CreateInstance();
+            Alloy alloy = _pool.Count > 0 ? _pool.Pop() : CreateInstance();
 
-            alloy.GlobalPosition  = position;
-            alloy.Rotation        = 0f;
-            alloy.LinearVelocity  = velocity ?? Vector2.Zero;
+            alloy.AlloyType = type;
+
+            alloy.Freeze   = false;
+            alloy.Sleeping = false;
+
+            var xform = new Transform2D(0f, position);
+            alloy.GlobalTransform = xform;
+            
+            PhysicsServer2D.BodySetState(alloy.GetRid(), PhysicsServer2D.BodyState.Transform, xform);
+            PhysicsServer2D.BodySetState(alloy.GetRid(), PhysicsServer2D.BodyState.LinearVelocity, velocity ?? Vector2.Zero);
+            
             alloy.AngularVelocity = 0f;
 
-            alloy.FreezeMode     = RigidBody2D.FreezeModeEnum.Static;
-            alloy.Freeze         = false;
-            alloy.Sleeping       = false;
-            alloy.Visible        = true;
-            alloy.ProcessMode    = ProcessModeEnum.Inherit;
+            Activate(alloy);
+            _active.Add(alloy);
 
-			alloy.Set(CollisionShape2D.PropertyName.Disabled, false);
-
-            active.Add(alloy);
+            alloy.VisualFactory?.Build(alloy);
             return alloy;
         }
 
         public void Despawn(Alloy alloy)
         {
             if (alloy == null) return;
-            if (!active.Remove(alloy)) return;
+            if (!_active.Remove(alloy)) return;
 
-            alloy.Freeze         = true;
-            alloy.FreezeMode     = RigidBody2D.FreezeModeEnum.Static;
-            alloy.LinearVelocity = Vector2.Zero;
-            alloy.AngularVelocity = 0f;
-            alloy.CollisionLayer = 0;
-            alloy.CollisionMask  = 0;
-            alloy.Visible        = false;
-            alloy.ProcessMode    = ProcessModeEnum.Disabled;
-
-			alloy.Set(CollisionShape2D.PropertyName.Disabled, true);
-
-            pool.Push(alloy);
+            Deactivate(alloy);
+            _pool.Push(alloy);
         }
 
-        public void DespawnAll()
+        private void Clear()
         {
-            foreach (var alloy in new List<Alloy>(active)) Despawn(alloy);
+            foreach (var alloy in new List<Alloy>(_active)) Despawn(alloy);
+
+            foreach (var alloy in _pool) alloy.QueueFree();
+            _pool.Clear();
         }
 
-        public void Clear()
-        {
-            DespawnAll();
-            
-			foreach (var alloy in pool) alloy.QueueFree();
+        public override void _ExitTree() => Clear();
 
-            pool.Clear();
+        private Alloy CreateInstance()
+        {
+            var alloy = AlloyScene.Instantiate<Alloy>();
+            AddChild(alloy);
+            Deactivate(alloy);
+            alloy.TreeExiting += () => _active.Remove(alloy);
+            return alloy;
+        }
+
+        private static void Activate(Alloy alloy)
+        {
+            alloy.IsActive = true;
+            alloy.Visible = true;
+            alloy.SetDeferred(RigidBody2D.PropertyName.Freeze, false);
+            alloy.CollisionLayer = 1u;
+            alloy.CollisionMask  = 1u;
+        }
+
+        private static void Deactivate(Alloy alloy)
+        {
+            alloy.IsActive = false;
+            alloy.Visible = false;
+            alloy.CollisionLayer = 0u;
+            alloy.CollisionMask  = 0u;
+            alloy.SetDeferred(RigidBody2D.PropertyName.Freeze, true);
+            alloy.SetDeferred(RigidBody2D.PropertyName.LinearVelocity, Vector2.Zero);
+            alloy.SetDeferred(RigidBody2D.PropertyName.AngularVelocity, 0f);
+            alloy.ResetGrabState();
         }
     }
 }

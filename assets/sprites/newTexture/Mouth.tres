@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://bwjgefk8f3mhi"]
+
+[ext_resource type="Texture2D" uid="uid://dje4gk4icdk5p" path="res://assets/sprites/newTexture/mouth.png" id="1_dxdur"]
+
+[resource]
+atlas = ExtResource("1_dxdur")
+region = Rect2(0, 0, 32, 16)

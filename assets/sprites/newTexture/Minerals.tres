@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://cl2gf148qn3iw"]
+
+[ext_resource type="Texture2D" uid="uid://tigalcmehgvw" path="res://assets/sprites/newTexture/minerals.png" id="1_7lie6"]
+
+[resource]
+resource_local_to_scene = true
+atlas = ExtResource("1_7lie6")
+region = Rect2(0, 64, 32, 32)

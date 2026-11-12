@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://cpikbqptlagpb"]
+
+[ext_resource type="Script" uid="uid://d3yg4p5x3c2ka" path="res://code/MeltingPot/Pot.cs" id="1_1syug"]
+[ext_resource type="Texture2D" uid="uid://b0espxu4oxulg" path="res://assets/sprites/newTexture/StoneUI.png" id="2_fa5bo"]
+[ext_resource type="PackedScene" uid="uid://ehsbtxsxcj4p" path="res://assets/prefabs/NewSplav.tscn" id="2_vdw5y"]
+[ext_resource type="Texture2D" uid="uid://d2vaqfsgg17nc" path="res://assets/sprites/newTexture/CopperUI.png" id="3_4uiuc"]
+[ext_resource type="Texture2D" uid="uid://dj4uthb2sncq5" path="res://assets/sprites/newTexture/IronUI.png" id="4_iwqs0"]
+[ext_resource type="Texture2D" uid="uid://vjpuh1u7yl80" path="res://assets/sprites/newTexture/GoldUI.png" id="5_soo5f"]
+[ext_resource type="Texture2D" uid="uid://56xq8yb7hos0" path="res://assets/sprites/newTexture/TitanUI.png" id="6_t41n7"]
+[ext_resource type="Texture2D" uid="uid://bldqj1r5uuvtp" path="res://assets/sprites/MithrillUI.png" id="7_vdw5y"]
+[ext_resource type="Texture2D" uid="uid://bfg5w4arpp4mr" path="res://assets/sprites/newTexture/FaceMachine.png" id="8_fa5bo"]
+[ext_resource type="Texture2D" uid="uid://c1p0jqvb08k44" path="res://assets/sprites/newTexture/Slide.png" id="8_iwqs0"]
+[ext_resource type="Texture2D" uid="uid://buuv6byygdj8b" path="res://assets/sprites/newTexture/wtf.png" id="9_soo5f"]
+[ext_resource type="Texture2D" uid="uid://bfpce3kxt07wi" path="res://assets/sprites/newTexture/RangeSh.png" id="10_soo5f"]
+[ext_resource type="Material" uid="uid://dstsb1wiqofpw" path="res://assets/Shader/SSS.tres" id="10_t41n7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xvx6h"]
+size = Vector2(501, 54)
+
+[sub_resource type="SystemFont" id="SystemFont_7w48q"]
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_54wv6"]
+font = SubResource("SystemFont_7w48q")
+
+[sub_resource type="Animation" id="Animation_soo5f"]
+resource_name = "Good"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Up:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(0.06934825, 1.5157226, 0.08537743),
+"update": 0,
+"values": [Vector2(-12, -307), Vector2(-12, -328.125), Vector2(-12, -322.28)]
+}
+
+[sub_resource type="Animation" id="Animation_t41n7"]
+resource_name = "Idle"
+
+[sub_resource type="Animation" id="Animation_vdw5y"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Up:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-12, -322.28)]
+}
+
+[sub_resource type="Animation" id="Animation_njohh"]
+resource_name = "Working"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Up:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.042688765, 3.4822004),
+"update": 0,
+"values": [Vector2(-12, -322.28), Vector2(-12, -307)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6o53p"]
+_data = {
+&"Good": SubResource("Animation_soo5f"),
+&"Idle": SubResource("Animation_t41n7"),
+&"RESET": SubResource("Animation_vdw5y"),
+&"Working": SubResource("Animation_njohh")
+}
+
+[node name="MeltingPot" type="Area2D" unique_id=906589641 node_paths=PackedStringArray("spriteContainer", "fillVisual", "completionAnimationPlayer", "rewardSpawnPoint")]
+monitorable = false
+script = ExtResource("1_1syug")
+spriteContainer = NodePath("Container")
+fillVisual = NodePath("Procent")
+completionAnimationPlayer = NodePath("AnimationPlayer")
+completionAnimationFirst = "Working"
+completionAnimationSecond = "Good"
+rewardPrefab = ExtResource("2_vdw5y")
+rewardSpawnPoint = NodePath("PosOut")
+rewardAnimationName = "spawn"
+stoneTexture = ExtResource("2_fa5bo")
+copperTexture = ExtResource("3_4uiuc")
+ironTexture = ExtResource("4_iwqs0")
+goldTexture = ExtResource("5_soo5f")
+titaniumTexture = ExtResource("6_t41n7")
+mithrilTexture = ExtResource("7_vdw5y")
+maxSprites = 4
+
+[node name="Slide" type="Sprite2D" parent="." unique_id=1701510324]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(0, -280)
+scale = Vector2(3, 3)
+texture = ExtResource("8_iwqs0")
+
+[node name="Up" type="Sprite2D" parent="." unique_id=854225234]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(-12, -322.28)
+scale = Vector2(3, 3)
+texture = ExtResource("9_soo5f")
+
+[node name="Procent" type="Sprite2D" parent="." unique_id=1006842244]
+texture_filter = 1
+texture_repeat = 1
+material = ExtResource("10_t41n7")
+position = Vector2(-4.5, 21)
+scale = Vector2(3, 3)
+texture = ExtResource("10_soo5f")
+
+[node name="Body" type="Sprite2D" parent="." unique_id=1821398822]
+texture_filter = 1
+texture_repeat = 1
+scale = Vector2(3, 3)
+texture = ExtResource("8_fa5bo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1749873314]
+position = Vector2(0, -300)
+shape = SubResource("RectangleShape2D_xvx6h")
+
+[node name="Label" type="Label" parent="." unique_id=2086052805]
+offset_left = -179.0
+offset_top = -55.0
+offset_right = 179.0
+offset_bottom = 74.0
+label_settings = SubResource("LabelSettings_54wv6")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Container" type="BoxContainer" parent="." unique_id=1361784873]
+texture_filter = 1
+texture_repeat = 1
+offset_left = -252.0
+offset_top = -471.0
+offset_right = 251.0
+offset_bottom = -392.0
+
+[node name="ExitNewMaterial" type="Node2D" parent="." unique_id=511783295]
+position = Vector2(0, -300)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1254739274]
+libraries/ = SubResource("AnimationLibrary_6o53p")
+
+[node name="PosOut" type="Node2D" parent="." unique_id=483021235]
+position = Vector2(0, -420)

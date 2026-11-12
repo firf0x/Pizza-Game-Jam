@@ -1,5 +1,77 @@
 [gd_scene format=3 uid="uid://cn11eh2dgbwfd"]
 
+[ext_resource type="Texture2D" uid="uid://cso7c84wgk225" path="res://assets/sprites/Back/Backroom.png" id="1_qvu5t"]
+[ext_resource type="Script" uid="uid://c3tc432l057dl" path="res://code/Materials/AlloyPool.cs" id="1_wgwml"]
+[ext_resource type="Texture2D" uid="uid://b3wxxjq6gvdip" path="res://assets/sprites/Back/DooR2.png" id="2_hrphr"]
+[ext_resource type="PackedScene" uid="uid://b34gle7axy2ad" path="res://assets/prefabs/AlloySpawnAream.tscn" id="2_ry1uq"]
+[ext_resource type="PackedScene" uid="uid://bs63a2rsnl7h6" path="res://assets/prefabs/Alloy.tscn" id="3_xavy2"]
+[ext_resource type="PackedScene" uid="uid://b1g4ojb8wlryr" path="res://assets/prefabs/NewHand.tscn" id="5_jsie2"]
+[ext_resource type="PackedScene" uid="uid://4n7ukq0mjpmj" path="res://assets/prefabs/DespawnArea.tscn" id="5_x5n27"]
+[ext_resource type="PackedScene" uid="uid://cpikbqptlagpb" path="res://assets/prefabs/MeltingPot.tscn" id="6_jsie2"]
+[ext_resource type="Texture2D" uid="uid://wgyhvjucl7j4" path="res://assets/sprites/Back/DOOR.png" id="8_pi0uh"]
+
 [node name="MainScene" type="Node2D" unique_id=1169876443]
 
+[node name="Backroom" type="Sprite2D" parent="." unique_id=71370532]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(-3.637979e-12, 0)
+scale = Vector2(2.571875, 2.5722222)
+texture = ExtResource("1_qvu5t")
+
+[node name="DooR2" type="Sprite2D" parent="." unique_id=134158286]
+position = Vector2(-493, -365.00003)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_hrphr")
+
+[node name="Door" type="Sprite2D" parent="DooR2" unique_id=22452510]
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("8_pi0uh")
+
+[node name="MeltingPot" parent="." unique_id=906589641 node_paths=PackedStringArray("Pool") instance=ExtResource("6_jsie2")]
+position = Vector2(599.2, 190)
+monitorable = true
+Pool = NodePath("../Pool")
+spriteSpacing = 32
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1945050743]
+zoom = Vector2(0.7, 0.7)
+
+[node name="Pool" type="Node2D" parent="." unique_id=766350207]
+script = ExtResource("1_wgwml")
+AlloyScene = ExtResource("3_xavy2")
+
+[node name="AlloySpawnArea" parent="." unique_id=340950202 node_paths=PackedStringArray("Pool", "TargetPot") instance=ExtResource("2_ry1uq")]
+position = Vector2(-514, -260)
+Pool = NodePath("../Pool")
+SpawnImpulse = 0.0
+TargetPot = NodePath("../MeltingPot")
+
+[node name="DespawnArea" parent="." unique_id=1302939651 node_paths=PackedStringArray("Pool") instance=ExtResource("5_x5n27")]
+position = Vector2(0, 700)
+collision_layer = 3
+collision_mask = 3
+Pool = NodePath("../Pool")
+
+[node name="DespawnArea2" parent="." unique_id=1040476256 node_paths=PackedStringArray("Pool") instance=ExtResource("5_x5n27")]
+position = Vector2(3061, -296)
+rotation = 1.5707964
+collision_layer = 3
+collision_mask = 3
+Pool = NodePath("../Pool")
+
+[node name="DespawnArea3" parent="." unique_id=1836955489 node_paths=PackedStringArray("Pool") instance=ExtResource("5_x5n27")]
+position = Vector2(-2963, -190)
+rotation = 1.5707964
+collision_layer = 3
+collision_mask = 3
+Pool = NodePath("../Pool")
+
+[node name="GrabArea" parent="." unique_id=310354507 instance=ExtResource("5_jsie2")]
+position = Vector2(-117, 84)
+
+[node name="GrabArea2" parent="." unique_id=1997579152 instance=ExtResource("5_jsie2")]
+position = Vector2(187, 82)
+collision_layer = 2
+collision_mask = 2

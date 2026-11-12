@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://4n7ukq0mjpmj"]
+
+[ext_resource type="Script" uid="uid://b4i1vghpwq7dc" path="res://code/Materials/AlloyDespawnArea.cs" id="1_2bkoy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xvx6h"]
+size = Vector2(6000, 100)
+
+[node name="DespawnArea" type="Area2D" unique_id=1302939651]
+monitorable = false
+script = ExtResource("1_2bkoy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=634065028]
+shape = SubResource("RectangleShape2D_xvx6h")

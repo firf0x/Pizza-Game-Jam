@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://e3yjpg6mpnp4"]
+
+[ext_resource type="Texture2D" uid="uid://d31lgeme31kkp" path="res://assets/sprites/newTexture/глаза.png" id="1_yleht"]
+
+[resource]
+atlas = ExtResource("1_yleht")
+region = Rect2(0, 0, 16, 16)

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b34gle7axy2ad"]
+
+[ext_resource type="Script" uid="uid://b3bxm7aeq8fnw" path="res://code/Materials/AlloySpawnArea.cs" id="1_xcttk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xvx6h"]
+size = Vector2(250, 50)
+
+[node name="AlloySpawnArea" type="CollisionShape2D" unique_id=340950202]
+shape = SubResource("RectangleShape2D_xvx6h")
+script = ExtResource("1_xcttk")
