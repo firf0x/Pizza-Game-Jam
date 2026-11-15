@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://lwo5i8tda3d5"]
+
+[ext_resource type="Script" uid="uid://ih1nwcir6tc6" path="res://code/Player/HandVisualController.cs" id="1_8cprv"]
+[ext_resource type="Texture2D" uid="uid://cpxl3chwoh5w4" path="res://assets/sprites/MAN/FUCKMAN.png" id="1_bcxd0"]
+[ext_resource type="Script" uid="uid://cw27upn1041px" path="res://code/Player/Hand.cs" id="2_k4x4q"]
+[ext_resource type="Texture2D" uid="uid://b5b8sscd13001" path="res://assets/sprites/MAN/BlueHand1.png" id="3_hdmdu"]
+[ext_resource type="Texture2D" uid="uid://bxrhrcp82dnlw" path="res://assets/sprites/MAN/BlueHand2.png" id="4_dyjkh"]
+[ext_resource type="Texture2D" uid="uid://d1tb1nfnlfaw6" path="res://assets/sprites/MAN/BlueHand3.png" id="5_pi27c"]
+[ext_resource type="Texture2D" uid="uid://eastdb6j3lsu" path="res://assets/sprites/MAN/RedHand1.png" id="6_k4x4q"]
+[ext_resource type="Texture2D" uid="uid://bwyr7irm8wubp" path="res://assets/sprites/MAN/RedHand2.png" id="7_mr52g"]
+[ext_resource type="AudioStream" uid="uid://bgxptm5uyhay5" path="res://assets/soundclip/4.mp3" id="9_mr52g"]
+[ext_resource type="Texture2D" uid="uid://sm3gygs5s6xw" path="res://assets/sprites/MAN/BlueHandP.png" id="10_e5sg8"]
+[ext_resource type="Texture2D" uid="uid://cmdwrxhoxi6em" path="res://assets/sprites/MAN/RedHandP.png" id="11_as852"]
+[ext_resource type="Script" uid="uid://carev0y1rw6ns" path="res://code/Player/HandTether.cs" id="12_7jatv"]
+
+[sub_resource type="Animation" id="Animation_mr52g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-20, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_e5sg8"]
+resource_name = "default"
+length = 8.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4, 6, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-20, 0), Vector2(0, 20), Vector2(20, 0), Vector2(0, -20), Vector2(-20, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_as852"]
+_data = {
+&"RESET": SubResource("Animation_mr52g"),
+&"default": SubResource("Animation_e5sg8")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bcxd0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8cprv"]
+
+[node name="Player" type="Node2D" unique_id=1519859142]
+
+[node name="PlayerSprite" type="Sprite2D" parent="." unique_id=748077713]
+z_index = 4
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(-20, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("1_bcxd0")
+hframes = 3
+frame = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PlayerSprite" unique_id=1379415128]
+libraries/ = SubResource("AnimationLibrary_as852")
+autoplay = &"default"
+
+[node name="LeftHand" type="Area2D" parent="." unique_id=977716347 node_paths=PackedStringArray("Visuals", "GrabSound", "TetherAnchor")]
+z_index = 1
+position = Vector2(-230, 0)
+script = ExtResource("2_k4x4q")
+Visuals = NodePath("visual")
+GrabSound = NodePath("../AudioStreamPlayer2D")
+TetherAnchor = NodePath("../pos1")
+TetherRotationOffset = 90.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftHand" unique_id=1246926045]
+scale = Vector2(5, 5)
+shape = SubResource("RectangleShape2D_bcxd0")
+
+[node name="Sprite2D" type="Sprite2D" parent="LeftHand" unique_id=1384123876]
+z_index = 2
+texture_filter = 1
+texture_repeat = 1
+scale = Vector2(2, 2)
+texture = ExtResource("3_hdmdu")
+
+[node name="visual" type="Node" parent="LeftHand" unique_id=436463209 node_paths=PackedStringArray("HandSprite", "PlayerSprite")]
+script = ExtResource("1_8cprv")
+HandSide = 1
+HandSprite = NodePath("../Sprite2D")
+PlayerSprite = NodePath("../../PlayerSprite")
+HandIdleTexture = ExtResource("3_hdmdu")
+HandHoldTexture = ExtResource("4_dyjkh")
+HandErrorTexture = ExtResource("5_pi27c")
+
+[node name="Marker2D" type="Marker2D" parent="LeftHand" unique_id=200711796]
+position = Vector2(-10, 63)
+
+[node name="RightHand" type="Area2D" parent="." unique_id=1819277494 node_paths=PackedStringArray("Visuals", "GrabSound", "TetherAnchor")]
+z_index = 1
+position = Vector2(230, 0)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("2_k4x4q")
+ThrowVelocityFactor = 0.0
+Visuals = NodePath("visual")
+GrabSound = NodePath("../AudioStreamPlayer2D")
+TetherAnchor = NodePath("../pos2")
+TetherRotationOffset = 90.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightHand" unique_id=1916604488]
+scale = Vector2(5, 5)
+shape = SubResource("RectangleShape2D_8cprv")
+
+[node name="Sprite2D" type="Sprite2D" parent="RightHand" unique_id=509055895]
+z_index = 1
+texture_filter = 1
+texture_repeat = 1
+scale = Vector2(2, 2)
+texture = ExtResource("6_k4x4q")
+
+[node name="visual" type="Node" parent="RightHand" unique_id=2079554206 node_paths=PackedStringArray("HandSprite", "PlayerSprite")]
+script = ExtResource("1_8cprv")
+HandSide = 2
+HandSprite = NodePath("../Sprite2D")
+PlayerSprite = NodePath("../../PlayerSprite")
+HandIdleTexture = ExtResource("6_k4x4q")
+HandHoldTexture = ExtResource("7_mr52g")
+
+[node name="Marker2D" type="Marker2D" parent="RightHand" unique_id=50199452]
+position = Vector2(-6, 60)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=416723782]
+stream = ExtResource("9_mr52g")
+volume_db = 10.0
+
+[node name="1" type="Line2D" parent="." unique_id=2062186678 node_paths=PackedStringArray("HandTarget", "StartAnchor")]
+z_index = 1
+width = 25.0
+texture = ExtResource("10_e5sg8")
+texture_mode = 2
+script = ExtResource("12_7jatv")
+HandTarget = NodePath("../LeftHand/Marker2D")
+StartAnchor = NodePath("../pos1")
+
+[node name="2" type="Line2D" parent="." unique_id=1845472497 node_paths=PackedStringArray("HandTarget", "StartAnchor")]
+z_index = 1
+width = 20.0
+texture = ExtResource("11_as852")
+texture_mode = 2
+script = ExtResource("12_7jatv")
+HandTarget = NodePath("../RightHand/Marker2D")
+StartAnchor = NodePath("../pos2")
+
+[node name="pos1" type="Node2D" parent="." unique_id=340678566]
+position = Vector2(-230, 0)
+
+[node name="pos2" type="Node2D" parent="." unique_id=556198070]
+position = Vector2(230, 0)

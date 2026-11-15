@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://b3uudslnka56g"]
+
+[ext_resource type="Script" uid="uid://b68singb125ef" path="res://code/Shop/ShopItemUI.cs" id="1_3y255"]
+[ext_resource type="Texture2D" uid="uid://bwaecwtmchxpn" path="res://assets/sprites/UI.png" id="2_4uxbr"]
+[ext_resource type="FontFile" uid="uid://c01jfa40df0rr" path="res://assets/font/boldpixels.ttf" id="2_oxmkc"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_c15jc"]
+font = ExtResource("2_oxmkc")
+font_size = 22
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oxmkc"]
+atlas = ExtResource("2_4uxbr")
+region = Rect2(210, 35, 12, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ru0pc"]
+atlas = ExtResource("2_4uxbr")
+region = Rect2(210, 51, 12, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_16gwb"]
+atlas = ExtResource("2_4uxbr")
+region = Rect2(210, 51, 12, 11)
+
+[node name="heat" type="Control" unique_id=705163437 node_paths=PackedStringArray("TitleLabel", "LevelLabel", "EffectLabel", "CostLabel", "BuyButton")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_3y255")
+Type = 1
+Title = "Heating rate"
+BaseCost = 70
+CostGrowth = 1.4
+TitleLabel = NodePath("PanelContainer/HBoxContainer/info/title")
+LevelLabel = NodePath("PanelContainer/HBoxContainer/info/levl")
+EffectLabel = NodePath("PanelContainer/HBoxContainer/info/effect")
+CostLabel = NodePath("PanelContainer/HBoxContainer/buy/cost")
+BuyButton = NodePath("PanelContainer/HBoxContainer/buy/TextureButton")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1466104103]
+layout_mode = 0
+offset_right = 37.0
+offset_bottom = 105.0
+
+[node name="ColorRect" type="ColorRect" parent="PanelContainer" unique_id=1687812351]
+layout_mode = 2
+color = Color(0.14901961, 0.16862746, 0.26666668, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=515046838]
+layout_mode = 2
+
+[node name="info" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=588174523]
+layout_mode = 2
+
+[node name="title" type="Label" parent="PanelContainer/HBoxContainer/info" unique_id=1762093799]
+layout_mode = 2
+text = "test"
+label_settings = SubResource("LabelSettings_c15jc")
+
+[node name="levl" type="Label" parent="PanelContainer/HBoxContainer/info" unique_id=877331003]
+layout_mode = 2
+text = "test"
+label_settings = SubResource("LabelSettings_c15jc")
+
+[node name="effect" type="Label" parent="PanelContainer/HBoxContainer/info" unique_id=1363237137]
+layout_mode = 2
+text = "test"
+label_settings = SubResource("LabelSettings_c15jc")
+
+[node name="buy" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=1222133314]
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="PanelContainer/HBoxContainer/buy" unique_id=1735617656]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(0, 35)
+custom_maximum_size = Vector2(-1, 35)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2.5, 2.5)
+texture_normal = SubResource("AtlasTexture_oxmkc")
+texture_pressed = SubResource("AtlasTexture_ru0pc")
+texture_disabled = SubResource("AtlasTexture_16gwb")
+stretch_mode = 3
+
+[node name="cost" type="Label" parent="PanelContainer/HBoxContainer/buy" unique_id=1119224111]
+layout_mode = 2
+text = "123"
+label_settings = SubResource("LabelSettings_c15jc")

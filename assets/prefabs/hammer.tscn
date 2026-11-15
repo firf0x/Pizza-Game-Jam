@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://djushxiqsaj6e"]
+
+[ext_resource type="Script" uid="uid://lutpge31fasw" path="res://code/Anvil/Hammer.cs" id="1_ap3cx"]
+[ext_resource type="Texture2D" uid="uid://6lc23143g1nh" path="res://assets/sprites/Back/It_Hammer.png" id="1_mhv5x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xvx6h"]
+size = Vector2(153, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mhv5x"]
+size = Vector2(24, 47)
+
+[node name="Hammer" type="RigidBody2D" unique_id=1358409116 node_paths=PackedStringArray("BodyCollider", "TipArea")]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_ap3cx")
+BodyCollider = NodePath("CollisionShape2D")
+TipArea = NodePath("Area2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2001918285]
+texture_filter = 1
+texture_repeat = 1
+scale = Vector2(2, 2)
+texture = ExtResource("1_mhv5x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1186259677]
+position = Vector2(43.5, 1)
+shape = SubResource("RectangleShape2D_xvx6h")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=499730895]
+scale = Vector2(2, 2)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=801753235]
+position = Vector2(-49, -0.5)
+shape = SubResource("RectangleShape2D_mhv5x")

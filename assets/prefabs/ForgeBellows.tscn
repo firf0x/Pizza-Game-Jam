@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://j0oqsyk7ixj6"]
+
+[ext_resource type="Script" uid="uid://0m60pgl42wid" path="res://code/ForgeBellow/BellowsController.cs" id="1_m4vem"]
+[ext_resource type="Script" uid="uid://blfwkj4c5cnh1" path="res://code/ForgeBellow/BellowsHandle.cs" id="3_e7hcl"]
+[ext_resource type="Texture2D" uid="uid://cggx8pi7t4l8m" path="res://assets/sprites/Back/Stick.png" id="4_uyte2"]
+[ext_resource type="Texture2D" uid="uid://ca28dkeuxlu66" path="res://assets/sprites/Back/apple.png" id="5_7b3ey"]
+[ext_resource type="Texture2D" uid="uid://0hbqkg1jegjl" path="res://assets/sprites/Back/HeadStick.png" id="5_mbs6t"]
+[ext_resource type="AudioStream" uid="uid://cp0nell0iiw10" path="res://assets/soundclip/3_0.mp3" id="6_oraek"]
+[ext_resource type="AudioStream" uid="uid://btaglg3xlpla5" path="res://assets/soundclip/3_1.mp3" id="7_uc6lv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xvx6h"]
+size = Vector2(11.160254, 10.794226)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xvx6h"]
+streams_count = 2
+stream_0/stream = ExtResource("6_oraek")
+stream_1/stream = ExtResource("7_uc6lv")
+
+[node name="ForgeBellows" type="Node2D" unique_id=1439258288 node_paths=PackedStringArray("HandleNode", "BellowsSprite", "PumpSound")]
+script = ExtResource("1_m4vem")
+HandleNode = NodePath("Handle")
+BellowsSprite = NodePath("Sprite2D")
+FillPerPixel = 0.001
+PumpSound = NodePath("AudioStreamPlayer2D")
+
+[node name="Handle" type="RigidBody2D" parent="." unique_id=2043135787]
+position = Vector2(0, -54)
+collision_layer = 2
+collision_mask = 2
+freeze = true
+freeze_mode = 1
+script = ExtResource("3_e7hcl")
+FollowSpeed = 30.0
+ReturnSpeed = 15.0
+MaxSwayX = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Handle" unique_id=1884868904]
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("5_mbs6t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Handle" unique_id=700683755]
+shape = SubResource("RectangleShape2D_xvx6h")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Handle" unique_id=1967834916]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(0, 45.5)
+rotation = 1.5707964
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("4_uyte2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1497617216]
+texture_filter = 1
+texture_repeat = 1
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("5_7b3ey")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=747522798]
+stream = SubResource("AudioStreamRandomizer_xvx6h")
+bus = &"SFX"

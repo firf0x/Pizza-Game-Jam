@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using Game.Anvil;
 using Game.MeltingPot;
+using Game.Shop;
 using Godot;
 
 namespace Game.Materials
@@ -19,7 +21,17 @@ namespace Game.Materials
         [Export(PropertyHint.Range, "1,5,0.1")]
         public float NeededAlloyWeightMultiplier { get; set; } = 1.5f;
 
+        [ExportGroup("Debug")]
+        [Export] public bool DebugLog { get; set; } = false;
+
+        [Signal] public delegate void SpawnSuppressedEventHandler();
+        [Signal] public delegate void SpawnResumedEventHandler();
+
         private float _timer;
+        private bool  _waitingForClear;
+        private bool  _sawForgedItem;
+
+        public bool IsSuppressed => _waitingForClear;
 
         public override void _Ready()
         {
@@ -28,13 +40,57 @@ namespace Game.Materials
             if (Shape == null) GD.PushError($"{Name}: Shape is null");
 #endif
             _timer = SpawnInterval;
+
+            if (TargetPot != null && GodotObject.IsInstanceValid(TargetPot))
+                TargetPot.Completed += OnPotCompleted;
+        }
+
+        public override void _ExitTree()
+        {
+            if (TargetPot != null && GodotObject.IsInstanceValid(TargetPot))
+                TargetPot.Completed -= OnPotCompleted;
+        }
+
+        private void OnPotCompleted()
+        {
+            if (_waitingForClear) return;
+
+            _waitingForClear = true;
+            _sawForgedItem   = GetTree().GetNodesInGroup(ForgedItem.GroupName).Count > 0;
+
+            if (DebugLog)
+                GD.Print($"[AlloySpawnArea:{Name}] Pot заполнен — спавн остановлен.");
+
+            EmitSignal(SignalName.SpawnSuppressed);
         }
 
         public override void _Process(double delta)
         {
+            if (_waitingForClear)
+            {
+                int count = GetTree().GetNodesInGroup(ForgedItem.GroupName).Count;
+                if (count > 0) _sawForgedItem = true;
+
+                if (_sawForgedItem && count == 0)
+                {
+                    _waitingForClear = false;
+                    _sawForgedItem   = false;
+                    _timer           = 0f;
+
+                    if (DebugLog)
+                        GD.Print($"[AlloySpawnArea:{Name}] ForgedItem убран — спавн возобновлён.");
+
+                    EmitSignal(SignalName.SpawnResumed);
+                }
+                return;
+            }
+
             if (!AutoSpawn || Pool == null || Shape == null) return;
+
+            float interval = SpawnInterval / Mathf.Max(0.01f, UpgradeSystem.SpawnMultiplier);
+
             _timer += (float)delta;
-            if (_timer < SpawnInterval) return;
+            if (_timer < interval) return;
             _timer = 0f;
             SpawnOne();
         }
@@ -61,7 +117,6 @@ namespace Game.Materials
         {
             if (TargetPot == null || !GodotObject.IsInstanceValid(TargetPot))
                 return null;
-
             if (NeededAlloyWeightMultiplier <= 1f)
                 return null;
 
@@ -82,18 +137,14 @@ namespace Game.Materials
                     float halfY = rect.Size.Y * 0.5f;
                     return new Vector2((float)GD.RandRange(-halfX, halfX), (float)GD.RandRange(-halfY, halfY));
                 }
-
                 case CircleShape2D circle: return RandomInCircle(circle.Radius);
-
                 case CapsuleShape2D cap:
                 {
                     float segHalf = Mathf.Max(cap.Height * 0.5f - cap.Radius, 0f);
                     float offsetY = (float)GD.RandRange(-segHalf, segHalf);
                     return RandomInCircle(cap.Radius) + new Vector2(0f, offsetY);
                 }
-
                 case ConvexPolygonShape2D conv when conv.Points.Length >= 3: return RandomInConvex(conv.Points);
-
                 default:
 #if DEBUG
                     GD.PushWarning($"{Name}: неподдерживаемый тип Shape ({Shape?.GetType().Name})");

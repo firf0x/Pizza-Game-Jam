@@ -1,37 +1,124 @@
 [gd_scene format=3 uid="uid://cn11eh2dgbwfd"]
 
+[ext_resource type="Script" uid="uid://bjyk6ueryc1xu" path="res://code/Utils/AudioManager.cs" id="1_m4mm3"]
 [ext_resource type="Texture2D" uid="uid://cso7c84wgk225" path="res://assets/sprites/Back/Backroom.png" id="1_qvu5t"]
 [ext_resource type="Script" uid="uid://c3tc432l057dl" path="res://code/Materials/AlloyPool.cs" id="1_wgwml"]
+[ext_resource type="AudioStream" uid="uid://cmwhmq2jr6xjx" path="res://assets/soundclip/9.mp3" id="2_b18e2"]
 [ext_resource type="Texture2D" uid="uid://b3wxxjq6gvdip" path="res://assets/sprites/Back/DooR2.png" id="2_hrphr"]
 [ext_resource type="PackedScene" uid="uid://b34gle7axy2ad" path="res://assets/prefabs/AlloySpawnAream.tscn" id="2_ry1uq"]
+[ext_resource type="AudioStream" uid="uid://bgxptm5uyhay5" path="res://assets/soundclip/4.mp3" id="3_w0mx4"]
 [ext_resource type="PackedScene" uid="uid://bs63a2rsnl7h6" path="res://assets/prefabs/Alloy.tscn" id="3_xavy2"]
-[ext_resource type="PackedScene" uid="uid://b1g4ojb8wlryr" path="res://assets/prefabs/NewHand.tscn" id="5_jsie2"]
 [ext_resource type="PackedScene" uid="uid://4n7ukq0mjpmj" path="res://assets/prefabs/DespawnArea.tscn" id="5_x5n27"]
 [ext_resource type="PackedScene" uid="uid://cpikbqptlagpb" path="res://assets/prefabs/MeltingPot.tscn" id="6_jsie2"]
 [ext_resource type="Texture2D" uid="uid://wgyhvjucl7j4" path="res://assets/sprites/Back/DOOR.png" id="8_pi0uh"]
+[ext_resource type="PackedScene" uid="uid://j0oqsyk7ixj6" path="res://assets/prefabs/ForgeBellows.tscn" id="10_86xya"]
+[ext_resource type="PackedScene" uid="uid://lwo5i8tda3d5" path="res://assets/prefabs/player.tscn" id="10_cj0ow"]
+[ext_resource type="FontFile" uid="uid://c01jfa40df0rr" path="res://assets/font/boldpixels.ttf" id="10_f8mcn"]
+[ext_resource type="PackedScene" uid="uid://usmivxrgii04" path="res://assets/prefabs/Anvil.tscn" id="11_cj0ow"]
+[ext_resource type="Texture2D" uid="uid://dhp5fmaubmh71" path="res://assets/sprites/Back/Bro.png" id="12_xavy2"]
+[ext_resource type="PackedScene" uid="uid://djushxiqsaj6e" path="res://assets/prefabs/hammer.tscn" id="13_7l8gs"]
+[ext_resource type="Script" uid="uid://bh2lc1fifdl5g" path="res://code/Utils/ScoreLabel.cs" id="14_6e7jr"]
+[ext_resource type="Texture2D" uid="uid://jehl6rcn8abs" path="res://assets/sprites/Back/OMG.png" id="15_6s1rr"]
+[ext_resource type="PackedScene" uid="uid://yxqvouguuxbk" path="res://assets/prefabs/spawnUIItem.tscn" id="16_8inyt"]
+[ext_resource type="Script" uid="uid://bul5phavryms8" path="res://code/Shop/ShopUI.cs" id="16_l506t"]
+[ext_resource type="PackedScene" uid="uid://b3uudslnka56g" path="res://assets/prefabs/heatUIItem.tscn" id="17_l506t"]
+[ext_resource type="Texture2D" uid="uid://byygc2fh60pa3" path="res://assets/sprites/uilox.png" id="17_nw6ib"]
+[ext_resource type="PackedScene" uid="uid://cmmvbopx2yq5k" path="res://assets/prefabs/valueUIItem.tscn" id="18_nw6ib"]
+[ext_resource type="Script" uid="uid://7aj82hpxmeub" path="res://code/Utils/QuotaFailureDialog.cs" id="22_dcrpu"]
+[ext_resource type="Script" uid="uid://desh56gbe18rv" path="res://code/Utils/QuotaUI.cs" id="22_l4hwf"]
+[ext_resource type="Script" uid="uid://c58eeav2efw62" path="res://code/Utils/QuotaManager.cs" id="22_rvira"]
+[ext_resource type="Texture2D" uid="uid://dlutd6dodusbs" path="res://assets/sprites/uiend.png" id="23_3sgmn"]
+[ext_resource type="Texture2D" uid="uid://bwaecwtmchxpn" path="res://assets/sprites/UI.png" id="28_2xx7e"]
+[ext_resource type="Script" uid="uid://cvnrgcugtoi1i" path="res://code/Utils/AudioSettingsUI.cs" id="28_lawm6"]
+[ext_resource type="AudioStream" uid="uid://bfoqu78n7umlb" path="res://assets/soundclip/WAV_Chaotic_Periods.wav" id="31_wnws5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6e7jr"]
+font = ExtResource("10_f8mcn")
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_ru0pc"]
+font = ExtResource("10_f8mcn")
+font_size = 36
+
+[sub_resource type="LabelSettings" id="LabelSettings_dcrpu"]
+font = ExtResource("10_f8mcn")
+font_size = 36
+
+[sub_resource type="LabelSettings" id="LabelSettings_m4mm3"]
+font = ExtResource("10_f8mcn")
+font_size = 54
+
+[sub_resource type="LabelSettings" id="LabelSettings_3sgmn"]
+font = ExtResource("10_f8mcn")
+font_size = 24
+
+[sub_resource type="DPITexture" id="DPITexture_wnws5"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"8\" height=\"8\" x=\"4\" y=\"4\" fill=\"#e0e0e0\" fill-opacity=\".4\" ry=\"1\"/></svg>
+"
+color_map = {
+Color(1, 0.37254903, 0.37254903, 1): Color(1, 0.47, 0.42, 1),
+Color(0.37254903, 1, 0.5921569, 1): Color(0.45, 0.95, 0.5, 1),
+Color(1, 0.8666667, 0.39607844, 1): Color(1, 0.87, 0.4, 1),
+Color(1, 0, 0, 1): Color(1, 0, 0, 1)
+}
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a5kx5"]
+content_margin_left = 8.0
+content_margin_top = 7.0
+content_margin_right = 8.0
+content_margin_bottom = 7.0
+texture = SubResource("DPITexture_wnws5")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+modulate_color = Color(1, 0, 0.016666412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lawm6"]
+font = ExtResource("10_f8mcn")
+font_size = 54
+
+[sub_resource type="LabelSettings" id="LabelSettings_wnws5"]
+font = ExtResource("10_f8mcn")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_ycbyq"]
+font = ExtResource("10_f8mcn")
+font_size = 32
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvx6h"]
+atlas = ExtResource("28_2xx7e")
+region = Rect2(173, 6, 22, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r56om"]
+atlas = ExtResource("28_2xx7e")
+region = Rect2(204, 6, 22, 22)
 
 [node name="MainScene" type="Node2D" unique_id=1169876443]
 
+[node name="Node" type="Node" parent="." unique_id=1002033214]
+script = ExtResource("1_m4mm3")
+BuySound = ExtResource("2_b18e2")
+ButtonSound = ExtResource("3_w0mx4")
+MoneySound = ExtResource("2_b18e2")
+
 [node name="Backroom" type="Sprite2D" parent="." unique_id=71370532]
+modulate = Color(0.9, 0.9, 0.9, 1)
 texture_filter = 1
 texture_repeat = 1
 position = Vector2(-3.637979e-12, 0)
 scale = Vector2(2.571875, 2.5722222)
 texture = ExtResource("1_qvu5t")
 
-[node name="DooR2" type="Sprite2D" parent="." unique_id=134158286]
-position = Vector2(-493, -365.00003)
-scale = Vector2(2.5, 2.5)
-texture = ExtResource("2_hrphr")
-
-[node name="Door" type="Sprite2D" parent="DooR2" unique_id=22452510]
-texture_filter = 1
-texture_repeat = 1
-texture = ExtResource("8_pi0uh")
-
-[node name="MeltingPot" parent="." unique_id=906589641 node_paths=PackedStringArray("Pool") instance=ExtResource("6_jsie2")]
+[node name="MeltingPot" parent="." unique_id=906589641 node_paths=PackedStringArray("bellows", "Pool") instance=ExtResource("6_jsie2")]
 position = Vector2(599.2, 190)
 monitorable = true
+stonePoints = 100
+copperPoints = 100
+ironPoints = 100
+goldPoints = 100
+titaniumPoints = 100
+bellows = NodePath("../ForgeBellows")
 Pool = NodePath("../Pool")
 spriteSpacing = 32
 
@@ -41,12 +128,8 @@ zoom = Vector2(0.7, 0.7)
 [node name="Pool" type="Node2D" parent="." unique_id=766350207]
 script = ExtResource("1_wgwml")
 AlloyScene = ExtResource("3_xavy2")
-
-[node name="AlloySpawnArea" parent="." unique_id=340950202 node_paths=PackedStringArray("Pool", "TargetPot") instance=ExtResource("2_ry1uq")]
-position = Vector2(-514, -260)
-Pool = NodePath("../Pool")
-SpawnImpulse = 0.0
-TargetPot = NodePath("../MeltingPot")
+MinAngularVelocity = -15.0
+MaxAngularVelocity = 15.0
 
 [node name="DespawnArea" parent="." unique_id=1302939651 node_paths=PackedStringArray("Pool") instance=ExtResource("5_x5n27")]
 position = Vector2(0, 700)
@@ -68,10 +151,360 @@ collision_layer = 3
 collision_mask = 3
 Pool = NodePath("../Pool")
 
-[node name="GrabArea" parent="." unique_id=310354507 instance=ExtResource("5_jsie2")]
-position = Vector2(-117, 84)
+[node name="Anvil" parent="." unique_id=1661992540 instance=ExtResource("11_cj0ow")]
+position = Vector2(-599.00006, 386.00003)
+scale = Vector2(2.5, 2.5)
 
-[node name="GrabArea2" parent="." unique_id=1997579152 instance=ExtResource("5_jsie2")]
-position = Vector2(187, 82)
-collision_layer = 2
-collision_mask = 2
+[node name="Bro" type="Sprite2D" parent="." unique_id=680773602]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(-512, 74)
+scale = Vector2(2, 2)
+texture = ExtResource("12_xavy2")
+
+[node name="Hammer" parent="." unique_id=1358409116 node_paths=PackedStringArray("HomePoint") instance=ExtResource("13_7l8gs")]
+position = Vector2(-518, 75)
+HomePoint = NodePath("../Bro")
+
+[node name="ForgeBellows" parent="." unique_id=1439258288 instance=ExtResource("10_86xya")]
+position = Vector2(259, 402)
+scale = Vector2(4.5, 4.5)
+ScaleYWhenUp = 1.0
+ScaleYWhenDown = 0.5
+
+[node name="Label" type="Label" parent="." unique_id=1154392266]
+offset_left = 444.0
+offset_top = -462.0
+offset_right = 821.0
+offset_bottom = -396.0
+text = "Score: {0}"
+label_settings = SubResource("LabelSettings_6e7jr")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("14_6e7jr")
+
+[node name="Omg" type="Sprite2D" parent="." unique_id=1887265862]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(-508, 80)
+scale = Vector2(2, 2)
+texture = ExtResource("15_6s1rr")
+
+[node name="Player" parent="." unique_id=1519859142 instance=ExtResource("10_cj0ow")]
+position = Vector2(0, 65)
+
+[node name="Door" type="Sprite2D" parent="." unique_id=22452510]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(-494, -405)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("8_pi0uh")
+
+[node name="DooR2" type="Sprite2D" parent="Door" unique_id=134158286]
+texture_filter = 1
+texture_repeat = 1
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_hrphr")
+
+[node name="AlloySpawnArea" parent="Door" unique_id=340950202 node_paths=PackedStringArray("Pool", "TargetPot") instance=ExtResource("2_ry1uq")]
+position = Vector2(7.999997, -33.600002)
+scale = Vector2(0.39999995, 0.39999995)
+Pool = NodePath("../../Pool")
+SpawnImpulse = 1.0
+TargetPot = NodePath("../../MeltingPot")
+NeededAlloyWeightMultiplier = 2.0
+
+[node name="ui" type="CanvasLayer" parent="." unique_id=769179426]
+follow_viewport_enabled = true
+
+[node name="ShopUI" type="CanvasLayer" parent="ui" unique_id=999194154 node_paths=PackedStringArray("Root", "ToggleButton", "CloseButton", "Items")]
+follow_viewport_enabled = true
+script = ExtResource("16_l506t")
+Root = NodePath("root")
+ToggleButton = NodePath("toggle")
+CloseButton = NodePath("root/Panel/VBoxContainer/close")
+Items = [NodePath("root/Panel/VBoxContainer/VBoxContainer/spawn"), NodePath("root/Panel/VBoxContainer/VBoxContainer/heat"), NodePath("root/Panel/VBoxContainer/VBoxContainer/value")]
+
+[node name="toggle" type="Button" parent="ui/ShopUI" unique_id=1846679753]
+offset_left = 720.0
+offset_top = 357.0
+offset_right = 821.0
+offset_bottom = 459.1744
+text = "Shop"
+
+[node name="root" type="Control" parent="ui/ShopUI" unique_id=669340804]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 324.0
+offset_top = 109.0
+offset_right = 822.0
+offset_bottom = 466.0
+
+[node name="ColorRect" type="ColorRect" parent="ui/ShopUI/root" unique_id=920435716]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 0
+offset_right = 498.0
+offset_bottom = 357.0
+color = Color(0.09411765, 0.078431375, 0.14509805, 1)
+
+[node name="TextureRect" type="TextureRect" parent="ui/ShopUI/root" unique_id=206681670]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 0
+offset_right = 500.0
+offset_bottom = 360.0
+texture = ExtResource("17_nw6ib")
+
+[node name="Panel" type="PanelContainer" parent="ui/ShopUI/root" unique_id=1108398169]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 5.0
+offset_right = 483.0
+offset_bottom = 334.73
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ui/ShopUI/root/Panel" unique_id=216132019]
+layout_mode = 2
+
+[node name="head" type="Label" parent="ui/ShopUI/root/Panel/VBoxContainer" unique_id=1516562427]
+layout_mode = 2
+text = "Shop Update"
+label_settings = SubResource("LabelSettings_ru0pc")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ui/ShopUI/root/Panel/VBoxContainer" unique_id=729008264]
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+
+[node name="spawn" parent="ui/ShopUI/root/Panel/VBoxContainer/VBoxContainer" unique_id=705163437 instance=ExtResource("16_8inyt")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="heat" parent="ui/ShopUI/root/Panel/VBoxContainer/VBoxContainer" unique_id=722823848 instance=ExtResource("17_l506t")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="value" parent="ui/ShopUI/root/Panel/VBoxContainer/VBoxContainer" unique_id=38957021 instance=ExtResource("18_nw6ib")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="close" type="Button" parent="ui/ShopUI/root/Panel/VBoxContainer" unique_id=466845865]
+layout_mode = 2
+text = "Close"
+
+[node name="quotafailure" type="CanvasLayer" parent="ui" unique_id=553774687 node_paths=PackedStringArray("Root", "MessageLabel", "RestartButton")]
+follow_viewport_enabled = true
+script = ExtResource("22_dcrpu")
+Root = NodePath("root")
+MessageLabel = NodePath("root/PanelContainer/VBoxContainer/message")
+RestartButton = NodePath("root/PanelContainer/VBoxContainer/restart")
+
+[node name="root" type="Control" parent="ui/quotafailure" unique_id=1037757173]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -826.0
+offset_top = -524.0
+offset_right = -826.0
+offset_bottom = -524.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="ui/quotafailure/root" unique_id=418964791]
+layout_mode = 0
+offset_right = 500.0
+offset_bottom = 400.0
+color = Color(0.09411765, 0.078431375, 0.14509805, 1)
+
+[node name="TextureRect" type="TextureRect" parent="ui/quotafailure/root" unique_id=416369948]
+layout_mode = 0
+offset_right = 500.0
+offset_bottom = 400.0
+texture = ExtResource("23_3sgmn")
+
+[node name="PanelContainer" type="PanelContainer" parent="ui/quotafailure/root" unique_id=328665529]
+layout_mode = 0
+offset_right = 500.0
+offset_bottom = 400.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ui/quotafailure/root/PanelContainer" unique_id=1637453284]
+layout_mode = 2
+alignment = 1
+
+[node name="message" type="Label" parent="ui/quotafailure/root/PanelContainer/VBoxContainer" unique_id=306221936]
+layout_mode = 2
+text = "You have failed at the job of providing the population with a loving product, and therefore you are fired. However, you may come back, since no one is responding to this vacancy."
+label_settings = SubResource("LabelSettings_dcrpu")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="restart" type="Button" parent="ui/quotafailure/root/PanelContainer/VBoxContainer" unique_id=1080192592]
+layout_mode = 2
+text = "Restart"
+
+[node name="quota" type="Control" parent="ui" unique_id=1908903135 node_paths=PackedStringArray("LevelLabel", "TimeLabel", "TimeBar")]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -189.0
+offset_top = -366.0
+offset_right = 190.0
+offset_bottom = -172.0
+script = ExtResource("22_l4hwf")
+LevelLabel = NodePath("levl")
+TimeLabel = NodePath("time")
+TimeBar = NodePath("timerbar")
+
+[node name="levl" type="Label" parent="ui/quota" unique_id=1849648935]
+layout_mode = 0
+offset_top = 22.0
+offset_right = 377.0
+offset_bottom = 79.0
+text = "Quota {#1}"
+label_settings = SubResource("LabelSettings_m4mm3")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="time" type="Label" parent="ui/quota" unique_id=544115471]
+layout_mode = 0
+offset_top = 78.0
+offset_right = 379.0
+offset_bottom = 107.0
+text = "{90}s"
+label_settings = SubResource("LabelSettings_3sgmn")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="timerbar" type="ProgressBar" parent="ui/quota" unique_id=118720252]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 0
+offset_top = 107.0
+offset_right = 378.0
+offset_bottom = 154.0
+theme_override_styles/fill = SubResource("StyleBoxTexture_a5kx5")
+value = 17.32
+show_percentage = false
+
+[node name="audiosettings" type="CanvasLayer" parent="ui" unique_id=986651154 node_paths=PackedStringArray("Root", "OpenButton", "CloseButton", "MasterSlider", "MusicSlider", "SfxSlider")]
+follow_viewport_enabled = true
+script = ExtResource("28_lawm6")
+Root = NodePath("root")
+OpenButton = NodePath("audio")
+CloseButton = NodePath("root/Panel/MarginContainer/VBoxContainer/Button")
+MasterSlider = NodePath("root/Panel/MarginContainer/VBoxContainer/HSlider3")
+MusicSlider = NodePath("root/Panel/MarginContainer/VBoxContainer/HSlider")
+SfxSlider = NodePath("root/Panel/MarginContainer/VBoxContainer/HSlider2")
+
+[node name="root" type="Control" parent="ui/audiosettings" unique_id=1476404509]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -250.0
+offset_top = -200.0
+offset_right = 250.0
+offset_bottom = 200.0
+
+[node name="ColorRect" type="ColorRect" parent="ui/audiosettings/root" unique_id=1685878811]
+layout_mode = 0
+offset_right = 500.0
+offset_bottom = 400.0
+color = Color(0.09411765, 0.078431375, 0.14509805, 1)
+
+[node name="TextureRect" type="TextureRect" parent="ui/audiosettings/root" unique_id=491036347]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("23_3sgmn")
+
+[node name="Panel" type="PanelContainer" parent="ui/audiosettings/root" unique_id=202733128]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 34.0
+offset_right = 472.0
+offset_bottom = 368.0
+
+[node name="MarginContainer" type="MarginContainer" parent="ui/audiosettings/root/Panel" unique_id=701025130]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ui/audiosettings/root/Panel/MarginContainer" unique_id=729906914]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Title" type="Label" parent="ui/audiosettings/root/Panel/MarginContainer/VBoxContainer" unique_id=1804094255]
+layout_mode = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0, -0.845)
+text = "Settings"
+label_settings = SubResource("LabelSettings_lawm6")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Master" type="Label" parent="ui/audiosettings/root/Panel/MarginContainer/VBoxContainer" unique_id=1457743040]
+layout_mode = 2
+text = "Master"
+label_settings = SubResource("LabelSettings_wnws5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSlider3" type="HSlider" parent="ui/audiosettings/root/Panel/MarginContainer/VBoxContainer" unique_id=496807912]
+layout_mode = 2
+step = 0.1
+value = 50.0
+
+[node name="music" type="Label" parent="ui/audiosettings/root/Panel/MarginContainer/VBoxContainer" unique_id=173855154]
+layout_mode = 2
+text = "Music"
+label_settings = SubResource("LabelSettings_wnws5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="ui/audiosettings/root/Panel/MarginContainer/VBoxContainer" unique_id=2076278998]
+layout_mode = 2
+step = 0.1
+value = 50.0
+
+[node name="sfxlable" type="Label" parent="ui/audiosettings/root/Panel/MarginContainer/VBoxContainer" unique_id=1022784108]
+layout_mode = 2
+text = "SFX"
+label_settings = SubResource("LabelSettings_ycbyq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSlider2" type="HSlider" parent="ui/audiosettings/root/Panel/MarginContainer/VBoxContainer" unique_id=495529979]
+layout_mode = 2
+step = 0.1
+value = 50.0
+
+[node name="Button" type="Button" parent="ui/audiosettings/root/Panel/MarginContainer/VBoxContainer" unique_id=333346637]
+layout_mode = 2
+text = "Close"
+
+[node name="audio" type="TextureButton" parent="ui/audiosettings" unique_id=1457342336]
+texture_filter = 1
+texture_repeat = 1
+offset_left = -823.0
+offset_top = -463.0
+offset_right = -703.0
+offset_bottom = -343.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(5, 5)
+texture_normal = SubResource("AtlasTexture_xvx6h")
+texture_pressed = SubResource("AtlasTexture_r56om")
+stretch_mode = 3
+
+[node name="Quota2" type="Node2D" parent="." unique_id=787730488]
+script = ExtResource("22_rvira")
+BetweenQuotasDelay = 0.4
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1414278652]
+stream = ExtResource("31_wnws5")
+volume_db = -5.0
+autoplay = true
+bus = &"Music"

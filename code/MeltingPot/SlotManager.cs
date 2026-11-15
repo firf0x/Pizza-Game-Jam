@@ -104,7 +104,6 @@ namespace Game.MeltingPot
             Completed?.Invoke();
         }
 
-        /// <summary>Сколько ещё нужно каждого типа сплава (только не потреблённые слоты).</summary>
         public Dictionary<AlloyEnum, int> GetRemainingCounts()
         {
             var counts = new Dictionary<AlloyEnum, int>();
@@ -115,6 +114,19 @@ namespace Game.MeltingPot
                 counts[slot.Required] = c + 1;
             }
             return counts;
+        }
+
+        public int GetConsumedPoints(Func<AlloyEnum, int> pointsFor)
+        {
+            if (pointsFor == null) return 0;
+
+            int sum = 0;
+            foreach (var slot in _slots)
+            {
+                if (!slot.Consumed) continue;
+                sum += pointsFor(slot.Required);
+            }
+            return sum;
         }
     }
 }

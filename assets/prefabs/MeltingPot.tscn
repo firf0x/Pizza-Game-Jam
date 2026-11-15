@@ -12,7 +12,9 @@
 [ext_resource type="Texture2D" uid="uid://c1p0jqvb08k44" path="res://assets/sprites/newTexture/Slide.png" id="8_iwqs0"]
 [ext_resource type="Texture2D" uid="uid://buuv6byygdj8b" path="res://assets/sprites/newTexture/wtf.png" id="9_soo5f"]
 [ext_resource type="Texture2D" uid="uid://bfpce3kxt07wi" path="res://assets/sprites/newTexture/RangeSh.png" id="10_soo5f"]
-[ext_resource type="Material" uid="uid://dstsb1wiqofpw" path="res://assets/Shader/SSS.tres" id="10_t41n7"]
+[ext_resource type="Material" uid="uid://dstsb1wiqofpw" path="res://assets/shader/SSS.tres" id="10_t41n7"]
+[ext_resource type="AudioStream" uid="uid://kdu5i6n1hdyq" path="res://assets/soundclip/6.mp3" id="14_njohh"]
+[ext_resource type="AudioStream" uid="uid://v7rf0d8dnquf" path="res://assets/soundclip/1.mp3" id="15_6o53p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xvx6h"]
 size = Vector2(501, 54)
@@ -79,7 +81,7 @@ _data = {
 &"Working": SubResource("Animation_njohh")
 }
 
-[node name="MeltingPot" type="Area2D" unique_id=906589641 node_paths=PackedStringArray("spriteContainer", "fillVisual", "completionAnimationPlayer", "rewardSpawnPoint")]
+[node name="MeltingPot" type="Area2D" unique_id=906589641 node_paths=PackedStringArray("spriteContainer", "fillVisual", "completionAnimationPlayer", "rewardSpawnPoint", "EjectSound", "AlloyDepositSound")]
 monitorable = false
 script = ExtResource("1_1syug")
 spriteContainer = NodePath("Container")
@@ -96,7 +98,10 @@ ironTexture = ExtResource("4_iwqs0")
 goldTexture = ExtResource("5_soo5f")
 titaniumTexture = ExtResource("6_t41n7")
 mithrilTexture = ExtResource("7_vdw5y")
+minSprites = 2
 maxSprites = 4
+EjectSound = NodePath("enject")
+AlloyDepositSound = NodePath("put")
 
 [node name="Slide" type="Sprite2D" parent="." unique_id=1701510324]
 texture_filter = 1
@@ -156,3 +161,13 @@ libraries/ = SubResource("AnimationLibrary_6o53p")
 
 [node name="PosOut" type="Node2D" parent="." unique_id=483021235]
 position = Vector2(0, -420)
+
+[node name="put" type="AudioStreamPlayer2D" parent="." unique_id=1041840431]
+position = Vector2(0, -300)
+stream = ExtResource("14_njohh")
+bus = &"SFX"
+
+[node name="enject" type="AudioStreamPlayer2D" parent="." unique_id=1585989006]
+position = Vector2(0, -600)
+stream = ExtResource("15_6o53p")
+bus = &"SFX"

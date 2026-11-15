@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://cmmvbopx2yq5k"]
+
+[ext_resource type="Script" uid="uid://b68singb125ef" path="res://code/Shop/ShopItemUI.cs" id="1_16gwb"]
+[ext_resource type="FontFile" uid="uid://c01jfa40df0rr" path="res://assets/font/boldpixels.ttf" id="2_v7hsb"]
+[ext_resource type="Texture2D" uid="uid://bwaecwtmchxpn" path="res://assets/sprites/UI.png" id="2_xsstw"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_squis"]
+font = ExtResource("2_v7hsb")
+font_size = 22
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0rjb"]
+atlas = ExtResource("2_xsstw")
+region = Rect2(210, 35, 12, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ap3au"]
+atlas = ExtResource("2_xsstw")
+region = Rect2(210, 51, 12, 11)
+
+[node name="value" type="Control" unique_id=38957021 node_paths=PackedStringArray("TitleLabel", "LevelLabel", "EffectLabel", "CostLabel", "BuyButton")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_16gwb")
+Type = 2
+Title = "Cost UP"
+BaseCost = 25
+CostGrowth = 1.8
+TitleLabel = NodePath("PanelContainer/HBoxContainer/info/title")
+LevelLabel = NodePath("PanelContainer/HBoxContainer/info/levl")
+EffectLabel = NodePath("PanelContainer/HBoxContainer/info/effect")
+CostLabel = NodePath("PanelContainer/HBoxContainer/buy/cost")
+BuyButton = NodePath("PanelContainer/HBoxContainer/buy/TextureButton")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1369352283]
+layout_mode = 0
+offset_right = 12.0
+offset_bottom = 10.0
+
+[node name="ColorRect" type="ColorRect" parent="PanelContainer" unique_id=1718717357]
+layout_mode = 2
+color = Color(0.14901961, 0.16862746, 0.26666668, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=445458709]
+layout_mode = 2
+
+[node name="info" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=1183433134]
+layout_mode = 2
+
+[node name="title" type="Label" parent="PanelContainer/HBoxContainer/info" unique_id=1127806968]
+layout_mode = 2
+text = "test"
+label_settings = SubResource("LabelSettings_squis")
+
+[node name="levl" type="Label" parent="PanelContainer/HBoxContainer/info" unique_id=526552983]
+layout_mode = 2
+text = "test"
+label_settings = SubResource("LabelSettings_squis")
+
+[node name="effect" type="Label" parent="PanelContainer/HBoxContainer/info" unique_id=1276657089]
+layout_mode = 2
+text = "test"
+label_settings = SubResource("LabelSettings_squis")
+
+[node name="buy" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=909142585]
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="PanelContainer/HBoxContainer/buy" unique_id=1730187237]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(0, 35)
+custom_maximum_size = Vector2(-1, 35)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2.5, 2.5)
+texture_normal = SubResource("AtlasTexture_r0rjb")
+texture_pressed = SubResource("AtlasTexture_ap3au")
+texture_disabled = SubResource("AtlasTexture_ap3au")
+stretch_mode = 3
+
+[node name="cost" type="Label" parent="PanelContainer/HBoxContainer/buy" unique_id=1714467400]
+layout_mode = 2
+text = "123"
+label_settings = SubResource("LabelSettings_squis")

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://usmivxrgii04"]
+
+[ext_resource type="Texture2D" uid="uid://dargsjdvvio4o" path="res://assets/sprites/Back/YES.png" id="1_pjk5g"]
+[ext_resource type="Script" uid="uid://cgpgoogsnp808" path="res://code/Anvil/AnvilArea.cs" id="1_xdpto"]
+[ext_resource type="PackedScene" uid="uid://cxpapstknfbqm" path="res://assets/prefabs/forget_item.tscn" id="2_f7ddx"]
+[ext_resource type="Texture2D" uid="uid://cey4m6viq4pvf" path="res://assets/sprites/Back/oumy.png" id="4_gonbj"]
+[ext_resource type="AudioStream" uid="uid://cmaangbm8iwjb" path="res://assets/soundclip/5_1.mp3" id="5_3ogdd"]
+[ext_resource type="AudioStream" uid="uid://ce11ewwq5wgq4" path="res://assets/soundclip/5_2.mp3" id="6_y48ch"]
+[ext_resource type="AudioStream" uid="uid://dy1n60whnsa72" path="res://assets/soundclip/5_3.mp3" id="7_sxq67"]
+[ext_resource type="AudioStream" uid="uid://biapp47k6134r" path="res://assets/soundclip/10.mp3" id="8_y48ch"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xvx6h"]
+size = Vector2(179, 80)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mi1tu"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+gravity = Vector3(0, 98, 0)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xvx6h"]
+playback_mode = 1
+random_pitch = 1.005793
+streams_count = 3
+stream_0/stream = ExtResource("5_3ogdd")
+stream_1/stream = ExtResource("6_y48ch")
+stream_2/stream = ExtResource("7_sxq67")
+
+[node name="Anvil" type="Area2D" unique_id=1661992540 node_paths=PackedStringArray("IngotAnchor", "ForgedSpawnPoint", "HitParticles", "HitSound")]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_xdpto")
+IngotAnchor = NodePath("posIn")
+ForgedPrefab = ExtResource("2_f7ddx")
+ForgedSpawnPoint = NodePath("posOut")
+HitParticles = NodePath("GPUParticles2D")
+HitSound = NodePath("hit")
+
+[node name="posIn" type="Node2D" parent="." unique_id=1900764830]
+position = Vector2(0, -54)
+
+[node name="posOut" type="Node2D" parent="." unique_id=1629322949]
+position = Vector2(0, -54)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2049506936]
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("1_pjk5g")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=195498917]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=970814437]
+position = Vector2(0.5, -57)
+shape = SubResource("RectangleShape2D_xvx6h")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=314666836]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(0, -54)
+emitting = false
+amount = 12
+texture = ExtResource("4_gonbj")
+lifetime = 0.6
+one_shot = true
+speed_scale = 2.8
+explosiveness = 1.0
+randomness = 1.0
+fixed_fps = 24
+process_material = SubResource("ParticleProcessMaterial_mi1tu")
+
+[node name="hit" type="AudioStreamPlayer2D" parent="." unique_id=830834747]
+stream = SubResource("AudioStreamRandomizer_xvx6h")
+bus = &"SFX"
+
+[node name="en" type="AudioStreamPlayer2D" parent="." unique_id=1586834276]
+stream = ExtResource("8_y48ch")
+bus = &"SFX"

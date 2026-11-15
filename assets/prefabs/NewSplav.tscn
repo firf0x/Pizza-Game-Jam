@@ -3,9 +3,11 @@
 [ext_resource type="Script" uid="uid://dgfxd0dnvi0cd" path="res://code/Materials/Ingot.cs" id="1_a4hlk"]
 [ext_resource type="Script" uid="uid://cbkkyr062magu" path="res://code/Lib/AlloyVisualFactory.cs" id="2_y76sn"]
 [ext_resource type="Texture2D" uid="uid://cwdrhi5mdatjo" path="res://assets/sprites/newTexture/Spav.png" id="3_a4hlk"]
+[ext_resource type="Animation" uid="uid://c1ee36co12qxs" path="res://assets/animations/idle.res" id="4_t7d0s"]
+[ext_resource type="Animation" uid="uid://djrck0lowjvb1" path="res://assets/animations/spawn.res" id="5_y76sn"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_xvx6h"]
-radius = 47.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ocfms"]
+size = Vector2(115, 113)
 
 [sub_resource type="Animation" id="Animation_b21pk"]
 length = 0.001
@@ -46,68 +48,11 @@ tracks/2/keys = {
 "values": [&""]
 }
 
-[sub_resource type="Animation" id="Animation_a4hlk"]
-resource_name = "idle"
-length = 0.6
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("visual/Body:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.19999999, 0.3, 0.4, 0.5),
-"transitions": PackedFloat32Array(0.082469195, 1, 0.082469195, 0.082469195, 0.082469195, 0.082469195),
-"update": 1,
-"values": [0, 1, 2, 3, 4, 5]
-}
-
-[sub_resource type="Animation" id="Animation_ce7m4"]
-resource_name = "spawn"
-length = 0.6
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("visual/Body:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.19999999, 0.3, 0.4, 0.5),
-"transitions": PackedFloat32Array(0.082469195, 1, 0.082469195, 0.082469195, 0.082469195, 0.082469195),
-"update": 1,
-"values": [0, 1, 2, 3, 4, 5]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.3, 0.6),
-"transitions": PackedFloat32Array(0.45062527, 1, 1),
-"update": 0,
-"values": [Vector2(0, 150), Vector2(0, -75), Vector2(0, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("AnimationPlayer:current_animation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0.6),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [&"idle"]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ce7m4"]
 _data = {
 &"RESET": SubResource("Animation_b21pk"),
-&"idle": SubResource("Animation_a4hlk"),
-&"spawn": SubResource("Animation_ce7m4")
+&"idle": ExtResource("4_t7d0s"),
+&"spawn": ExtResource("5_y76sn")
 }
 
 [node name="Item" type="RigidBody2D" unique_id=165949227]
@@ -120,14 +65,15 @@ freeze = true
 script = ExtResource("1_a4hlk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1751964397]
-shape = SubResource("CircleShape2D_xvx6h")
+position = Vector2(-1.5, 0.5)
+shape = SubResource("RectangleShape2D_ocfms")
 
 [node name="visual" type="Node2D" parent="." unique_id=1872876324]
 script = ExtResource("2_y76sn")
 
 [node name="Body" type="Sprite2D" parent="visual" unique_id=296317611]
 texture_filter = 1
-scale = Vector2(2, 2)
+scale = Vector2(3.2500002, 3.6399999)
 texture = ExtResource("3_a4hlk")
 hframes = 6
 

@@ -8,6 +8,10 @@ namespace Game.Materials
         [Export] public PackedScene AlloyScene { get; set; }
         [Export] public int PrewarmCount { get; set; } = 6;
 
+        [ExportGroup("Random Rotation")]
+        [Export] public float MinAngularVelocity { get; set; } = -5f;
+        [Export] public float MaxAngularVelocity { get; set; } = 5f;
+
         private readonly Stack<Alloy> _pool = new();
         private readonly HashSet<Alloy> _active = new();
 
@@ -24,19 +28,18 @@ namespace Game.Materials
         public Alloy Spawn(Vector2 position, Vector2? velocity = null)
         {
             AlloyEnum type = Alloy.PickRandomType();
-            return Spawn(type, position, velocity);
+            return Spawn(type, position, velocity, false);
         }
 
-        public Alloy Spawn(AlloyEnum type, Vector2 position, Vector2? velocity = null)
+        public Alloy Spawn(AlloyEnum type, Vector2 position, Vector2? velocity = null, bool isNeededByPot = false)
         {
             if (AlloyScene == null) return null;
 
             Alloy alloy = _pool.Count > 0 ? _pool.Pop() : CreateInstance();
 
             alloy.AlloyType = type;
-
-            alloy.Freeze   = false;
-            alloy.Sleeping = false;
+            alloy.Freeze    = false;
+            alloy.Sleeping  = false;
 
             var xform = new Transform2D(0f, position);
             alloy.GlobalTransform = xform;
@@ -44,12 +47,14 @@ namespace Game.Materials
             PhysicsServer2D.BodySetState(alloy.GetRid(), PhysicsServer2D.BodyState.Transform, xform);
             PhysicsServer2D.BodySetState(alloy.GetRid(), PhysicsServer2D.BodyState.LinearVelocity, velocity ?? Vector2.Zero);
             
-            alloy.AngularVelocity = 0f;
+            // Случайная скорость вращения
+            alloy.AngularVelocity = (float)GD.RandRange(MinAngularVelocity, MaxAngularVelocity);
 
             Activate(alloy);
             _active.Add(alloy);
 
-            alloy.VisualFactory?.Build(alloy);
+            alloy.VisualFactory?.Build(alloy, isNeededByPot);
+            
             return alloy;
         }
 

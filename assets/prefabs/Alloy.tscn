@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cbkkyr062magu" path="res://code/Lib/AlloyVisualFactory.cs" id="3_exq1s"]
 [ext_resource type="Texture2D" uid="uid://bwjgefk8f3mhi" path="res://assets/sprites/newTexture/Mouth.tres" id="4_jhk7w"]
 [ext_resource type="Texture2D" uid="uid://e3yjpg6mpnp4" path="res://assets/sprites/newTexture/eyes.tres" id="5_pky2j"]
+[ext_resource type="Texture2D" uid="uid://cb83dp020wkce" path="res://assets/sprites/newTexture/pupil.png" id="6_tfiar"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xvx6h"]
 radius = 47.0
@@ -13,19 +14,29 @@ radius = 47.0
 atlas = ExtResource("4_jhk7w")
 region = Rect2(0, 0, 32, 32)
 
-[node name="Item" type="RigidBody2D" unique_id=165949227 node_paths=PackedStringArray("LeftEye", "RightEye", "Mouth", "Body", "VisualFactory")]
+[sub_resource type="AtlasTexture" id="AtlasTexture_tfiar"]
+atlas = ExtResource("6_tfiar")
+region = Rect2(32, 0, 16, 16)
+
+[node name="Item" type="RigidBody2D" unique_id=165949227 node_paths=PackedStringArray("LeftEye", "RightEye", "LeftPupil", "RightPupil", "Mouth", "Body", "VisualFactory")]
 script = ExtResource("1_rnjun")
 LeftEye = NodePath("visual/Body/eye1")
 RightEye = NodePath("visual/Body/eye2")
+LeftPupil = NodePath("visual/Body/eye1/pupil")
+RightPupil = NodePath("visual/Body/eye2/pupil")
 Mouth = NodePath("visual/Body/Mouth")
 Body = NodePath("visual/Body")
 VisualFactory = NodePath("visual")
+MaxPupilOffset = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1751964397]
 shape = SubResource("CircleShape2D_xvx6h")
 
 [node name="visual" type="Node2D" parent="." unique_id=1872876324]
 script = ExtResource("3_exq1s")
+HeartEyeColor = Color(1, 0.8, 0.8566667, 1)
+BaseHeartChance = 0.4
+NeededHeartChance = 0.6
 
 [node name="Body" type="Sprite2D" parent="visual" unique_id=296317611]
 texture_filter = 1
@@ -44,8 +55,16 @@ position = Vector2(-10, -5)
 texture = ExtResource("5_pky2j")
 region_rect = Rect2(0, 0, 39, 22)
 
+[node name="pupil" type="Sprite2D" parent="visual/Body/eye1" unique_id=2002006190]
+position = Vector2(-0.5, -0.5)
+texture = SubResource("AtlasTexture_tfiar")
+
 [node name="eye2" type="Sprite2D" parent="visual/Body" unique_id=274168956]
 texture_filter = 1
 position = Vector2(7, -5)
 texture = ExtResource("5_pky2j")
 region_rect = Rect2(0, 0, 39, 22)
+
+[node name="pupil" type="Sprite2D" parent="visual/Body/eye2" unique_id=94394594]
+position = Vector2(-0.5, -0.5)
+texture = SubResource("AtlasTexture_tfiar")

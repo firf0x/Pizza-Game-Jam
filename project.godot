@@ -15,6 +15,15 @@ run/main_scene="uid://cn11eh2dgbwfd"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://b67oh0oyviuda"
+
+[autoload]
+
+AudioSettings="*uid://m3rr4hgvo8cf"
+AudioManager="*uid://bjyk6ueryc1xu"
+
 [display]
 
 window/stretch/mode="canvas_items"

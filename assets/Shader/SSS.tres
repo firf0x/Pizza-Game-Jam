@@ -1,13 +1,13 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dstsb1wiqofpw"]
 
-[ext_resource type="Shader" uid="uid://yuxv678tsnte" path="res://assets/Shader/fill.gdshader" id="1_r0rjb"]
+[ext_resource type="Shader" uid="uid://yuxv678tsnte" path="res://assets/shader/fill.gdshader" id="1_r0rjb"]
 
 [resource]
 shader = ExtResource("1_r0rjb")
 shader_parameter/fill_percent = 1.0
-shader_parameter/color_green = Color(0.2, 0.8, 0.2, 1)
-shader_parameter/color_yellow = Color(1, 0.8, 0, 1)
-shader_parameter/color_red = Color(0.9, 0.1, 0.1, 1)
+shader_parameter/color_green = Color(0.3882353, 0.78039217, 0.3019608, 1)
+shader_parameter/color_yellow = Color(0.99607843, 0.68235296, 0.20392157, 1)
+shader_parameter/color_red = Color(1, 0, 0.26666668, 1)
 shader_parameter/color_blend = 0.1290000061275
 shader_parameter/fill_softness = 0.010000000475
 shader_parameter/wave_amplitude = 0.006000000285
